@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Navigation Menu</title>
+  <style>
+    /* Reset and base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Navigation bar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.8);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .navbar.scrolled {
+      background: #1e1e1e;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .navbar .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #333;
+      transition: color 0.3s ease;
+    }
+
+    .navbar.scrolled .logo {
+      color: #fff;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      padding: 0.5rem;
+    }
+
+    .navbar.scrolled ul li a {
+      color: #fff;
+    }
+
+    .navbar ul li a:hover {
+      color: #007BFF;
+      background-color: rgba(0, 123, 255, 0.1);
+      border-radius: 4px;
+    }
+
+    /* Mobile menu */
+    .menu-toggle {
+      cursor: pointer;
+      display: none;
+      flex-direction: column;
+    }
+
+    .bar {
+      width: 25px;
+      height: 3px;
+      margin: 4px 0;
+      background: #333;
+      transition: 0.3s;
+    }
+
+    .navbar.scrolled .bar {
+      background: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .navbar ul {
+        flex-direction: column;
+        background: #fff;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 200px;
+        display: none;
+      }
+
+      .navbar ul.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+    }
+
+    /* Section styles */
+    .section {
+      padding: 100px 20px;
+      margin-top: 80px;
+      min-height: 100vh;
+      background: #f9f9f9;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .section:nth-child(even) {
+      background: #ffffff;
+    }
+
+    .section h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .section p,
+    .section ul {
+      font-size: 1.1rem;
+      color: #555;
+      max-width: 800px;
+    }
+
+    .section ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .section ul li::before {
+      content: "✔️ ";
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="navbar">
+    <div class="logo">MyBrand</div>
+    <div class="menu-toggle" id="menu-toggle">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+    <ul id="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Sections -->
+  <section id="home" class="section">
+    <h1>Welcome to MyBrand</h1>
+    <p>We offer modern solutions for growing your business. Explore our services and learn more about our journey.</p>
+  </section>
+
+  <section id="about" class="section">
+    <h1>About Us</h1>
+    <p>MyBrand is a creative digital agency focused on design, development, and marketing. With over 10 years of experience, we help clients succeed online through impactful strategies and technology.</p>
+  </section>
+
+  <section id="services" class="section">
+    <h1>Our Services</h1>
+    <ul>
+      <li>Web Development – Stunning and responsive websites</li>
+      <li>Mobile App Design – Seamless experiences on any device</li>
+      <li>SEO & Marketing – Boost your online presence</li>
+      <li>Branding & UI/UX – Build a visual identity that connects</li>
+    </ul>
+  </section>
+
+  <section id="contact" class="section">
+    <h1>Contact Us</h1>
+    <p><strong>Email:</strong> contact@mybrand.com</p>
+    <p><strong>Phone:</strong> +1 (234) 567-8901</p>
+    <p><strong>Address:</strong> 123 Creative Avenue, Design City</p>
+  </section>
+
+  <!-- JavaScript -->
+  <script>
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    // Change navbar style on scroll
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 10) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Toggle mobile menu
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close menu when clicking a link (mobile)
+    document.querySelectorAll('#nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
